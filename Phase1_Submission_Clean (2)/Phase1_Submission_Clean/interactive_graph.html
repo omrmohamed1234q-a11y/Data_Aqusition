@@ -1,0 +1,163 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 650px;
+                 background-color: #0e1117;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#3cb44b", "font": {"color": "white"}, "id": "XIAOMI Redmi Note 15", "label": "XIAOMI Redmi Note 15", "shape": "dot", "size": 50, "title": "Node: XIAOMI Redmi Note 15\nDegree Cent: 0.338\nBetweenness Cent: 0.591"}, {"color": "#3cb44b", "font": {"color": "white"}, "id": "Sliding Camera Cover", "label": "Sliding Camera Cover", "shape": "dot", "size": 11, "title": "Node: Sliding Camera Cover\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#3cb44b", "font": {"color": "white"}, "id": "GRABIST Case Compatible with", "label": "GRABIST Case Compatible with", "shape": "dot", "size": 11, "title": "Node: GRABIST Case Compatible with\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#3cb44b", "font": {"color": "white"}, "id": "Black", "label": "Black", "shape": "dot", "size": 11, "title": "Node: Black\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#3cb44b", "font": {"color": "white"}, "id": "Samsung A56/ Samsung A36)", "label": "Samsung A56/ Samsung A36)", "shape": "dot", "size": 11, "title": "Node: Samsung A56/ Samsung A36)\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#3cb44b", "font": {"color": "white"}, "id": "Camera Lens Full Protection", "label": "Camera Lens Full Protection", "shape": "dot", "size": 11, "title": "Node: Camera Lens Full Protection\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#3cb44b", "font": {"color": "white"}, "id": "Redmi Note 15 Pro", "label": "Redmi Note 15 Pro", "shape": "dot", "size": 11, "title": "Node: Redmi Note 15 Pro\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#3cb44b", "font": {"color": "white"}, "id": "Top-Load with Fridge", "label": "Top-Load with Fridge", "shape": "dot", "size": 11, "title": "Node: Top-Load with Fridge\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#3cb44b", "font": {"color": "white"}, "id": "1.39 HD Touch Screen", "label": "1.39 HD Touch Screen", "shape": "dot", "size": 11, "title": "Node: 1.39 HD Touch Screen\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#3cb44b", "font": {"color": "white"}, "id": "Type AF", "label": "Type AF", "shape": "dot", "size": 11, "title": "Node: Type AF\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#3cb44b", "font": {"color": "white"}, "id": "Shockproof", "label": "Shockproof", "shape": "dot", "size": 11, "title": "Node: Shockproof\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#3cb44b", "font": {"color": "white"}, "id": "Grabist Magnetic Case for", "label": "Grabist Magnetic Case for", "shape": "dot", "size": 11, "title": "Node: Grabist Magnetic Case for\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#3cb44b", "font": {"color": "white"}, "id": "Koldair Water Dispenser", "label": "Koldair Water Dispenser", "shape": "dot", "size": 11, "title": "Node: Koldair Water Dispenser\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#3cb44b", "font": {"color": "white"}, "id": "Anti-Smudge Glass", "label": "Anti-Smudge Glass", "shape": "dot", "size": 11, "title": "Node: Anti-Smudge Glass\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#3cb44b", "font": {"color": "white"}, "id": "Translucent Matte Black Shockproof", "label": "Translucent Matte Black Shockproof", "shape": "dot", "size": 11, "title": "Node: Translucent Matte Black Shockproof\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#3cb44b", "font": {"color": "white"}, "id": "Shockproof Soft TPU Cover", "label": "Shockproof Soft TPU Cover", "shape": "dot", "size": 11, "title": "Node: Shockproof Soft TPU Cover\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#3cb44b", "font": {"color": "white"}, "id": "Hot and Cold Taps", "label": "Hot and Cold Taps", "shape": "dot", "size": 11, "title": "Node: Hot and Cold Taps\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#3cb44b", "font": {"color": "white"}, "id": "Weofly Spirit 2 Smart", "label": "Weofly Spirit 2 Smart", "shape": "dot", "size": 11, "title": "Node: Weofly Spirit 2 Smart\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#3cb44b", "font": {"color": "white"}, "id": "Edge to Edge Coverage", "label": "Edge to Edge Coverage", "shape": "dot", "size": 11, "title": "Node: Edge to Edge Coverage\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#3cb44b", "font": {"color": "white"}, "id": "CamShield Shockproof Anti-Scratch Full", "label": "CamShield Shockproof Anti-Scratch Full", "shape": "dot", "size": 11, "title": "Node: CamShield Shockproof Anti-Scratch Full\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#3cb44b", "font": {"color": "white"}, "id": "UV Glass 3D Curved", "label": "UV Glass 3D Curved", "shape": "dot", "size": 11, "title": "Node: UV Glass 3D Curved\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#3cb44b", "font": {"color": "white"}, "id": "Built-in Ring Stand", "label": "Built-in Ring Stand", "shape": "dot", "size": 11, "title": "Node: Built-in Ring Stand\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#3cb44b", "font": {"color": "white"}, "id": "TPU Silicone Metal (Silver)", "label": "TPU Silicone Metal (Silver)", "shape": "dot", "size": 11, "title": "Node: TPU Silicone Metal (Silver)\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#ffe119", "font": {"color": "white"}, "id": "fascination magnetic phone case", "label": "fascination magnetic phone case", "shape": "dot", "size": 13, "title": "Node: fascination magnetic phone case\nDegree Cent: 0.027\nBetweenness Cent: 0.272"}, {"color": "#e6194B", "font": {"color": "white"}, "id": "FASCINATION phone case compitable", "label": "FASCINATION phone case compitable", "shape": "dot", "size": 13, "title": "Node: FASCINATION phone case compitable\nDegree Cent: 0.027\nBetweenness Cent: 0.355"}, {"color": "#3cb44b", "font": {"color": "white"}, "id": "Compatible Wireless Charging", "label": "Compatible Wireless Charging", "shape": "dot", "size": 11, "title": "Node: Compatible Wireless Charging\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#4363d8", "font": {"color": "white"}, "id": "Apple AirPods Max Wireless", "label": "Apple AirPods Max Wireless", "shape": "dot", "size": 27, "title": "Node: Apple AirPods Max Wireless\nDegree Cent: 0.149\nBetweenness Cent: 0.013"}, {"color": "#4363d8", "font": {"color": "white"}, "id": "Headphones wi", "label": "Headphones wi", "shape": "dot", "size": 11, "title": "Node: Headphones wi\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#4363d8", "font": {"color": "white"}, "id": "Transparency Mode", "label": "Transparency Mode", "shape": "dot", "size": 11, "title": "Node: Transparency Mode\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#4363d8", "font": {"color": "white"}, "id": "USB-C", "label": "USB-C", "shape": "dot", "size": 11, "title": "Node: USB-C\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#4363d8", "font": {"color": "white"}, "id": "New Generation P9 PRO", "label": "New Generation P9 PRO", "shape": "dot", "size": 11, "title": "Node: New Generation P9 PRO\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#4363d8", "font": {"color": "white"}, "id": "Sony WH 1000XM5 Noise", "label": "Sony WH 1000XM5 Noise", "shape": "dot", "size": 11, "title": "Node: Sony WH 1000XM5 Noise\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#4363d8", "font": {"color": "white"}, "id": "Wireless Bluetooth Headphones Over", "label": "Wireless Bluetooth Headphones Over", "shape": "dot", "size": 11, "title": "Node: Wireless Bluetooth Headphones Over\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#4363d8", "font": {"color": "white"}, "id": "Headphone P9 Pro Max", "label": "Headphone P9 Pro Max", "shape": "dot", "size": 11, "title": "Node: Headphone P9 Pro Max\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#4363d8", "font": {"color": "white"}, "id": "Personalized 3D Audio", "label": "Personalized 3D Audio", "shape": "dot", "size": 11, "title": "Node: Personalized 3D Audio\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#4363d8", "font": {"color": "white"}, "id": "Active Noise Cancelling at", "label": "Active Noise Cancelling at", "shape": "dot", "size": 11, "title": "Node: Active Noise Cancelling at\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#ffe119", "font": {"color": "white"}, "id": "Motorola Moto Edge 60", "label": "Motorola Moto Edge 60", "shape": "dot", "size": 34, "title": "Node: Motorola Moto Edge 60\nDegree Cent: 0.203\nBetweenness Cent: 0.293"}, {"color": "#ffe119", "font": {"color": "white"}, "id": "Car Mount", "label": "Car Mount", "shape": "dot", "size": 11, "title": "Node: Car Mount\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#ffe119", "font": {"color": "white"}, "id": "Compatible with MagSafe", "label": "Compatible with MagSafe", "shape": "dot", "size": 11, "title": "Node: Compatible with MagSafe\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#ffe119", "font": {"color": "white"}, "id": "Moto Edge 60 Fusion", "label": "Moto Edge 60 Fusion", "shape": "dot", "size": 11, "title": "Node: Moto Edge 60 Fusion\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#ffe119", "font": {"color": "white"}, "id": "Lockiva HDD magnetic case", "label": "Lockiva HDD magnetic case", "shape": "dot", "size": 11, "title": "Node: Lockiva HDD magnetic case\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#ffe119", "font": {"color": "white"}, "id": "moto edge 60 pro", "label": "moto edge 60 pro", "shape": "dot", "size": 11, "title": "Node: moto edge 60 pro\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#ffe119", "font": {"color": "white"}, "id": "Compatible with iPhone 17", "label": "Compatible with iPhone 17", "shape": "dot", "size": 11, "title": "Node: Compatible with iPhone 17\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#ffe119", "font": {"color": "white"}, "id": "mote edge 60 fusion", "label": "mote edge 60 fusion", "shape": "dot", "size": 11, "title": "Node: mote edge 60 fusion\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#ffe119", "font": {"color": "white"}, "id": "Adjustable Neck Lanyard 108-208cm", "label": "Adjustable Neck Lanyard 108-208cm", "shape": "dot", "size": 11, "title": "Node: Adjustable Neck Lanyard 108-208cm\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#ffe119", "font": {"color": "white"}, "id": "UltraGlass HD Clear Screen", "label": "UltraGlass HD Clear Screen", "shape": "dot", "size": 11, "title": "Node: UltraGlass HD Clear Screen\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#ffe119", "font": {"color": "white"}, "id": "Slim Adjustable Kickstand Phone", "label": "Slim Adjustable Kickstand Phone", "shape": "dot", "size": 11, "title": "Node: Slim Adjustable Kickstand Phone\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#ffe119", "font": {"color": "white"}, "id": "17 Strong Magnets", "label": "17 Strong Magnets", "shape": "dot", "size": 11, "title": "Node: 17 Strong Magnets\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#ffe119", "font": {"color": "white"}, "id": "Magnetic Phone Holder for", "label": "Magnetic Phone Holder for", "shape": "dot", "size": 11, "title": "Node: Magnetic Phone Holder for\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#ffe119", "font": {"color": "white"}, "id": "Support Wireless Charging Soft", "label": "Support Wireless Charging Soft", "shape": "dot", "size": 11, "title": "Node: Support Wireless Charging Soft\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#ffe119", "font": {"color": "white"}, "id": "Magnetic Crossbody Strap for", "label": "Magnetic Crossbody Strap for", "shape": "dot", "size": 11, "title": "Node: Magnetic Crossbody Strap for\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#e6194B", "font": {"color": "white"}, "id": "Huawei Nova 13 Pro", "label": "Huawei Nova 13 Pro", "shape": "dot", "size": 48, "title": "Node: Huawei Nova 13 Pro\nDegree Cent: 0.324\nBetweenness Cent: 0.443"}, {"color": "#e6194B", "font": {"color": "white"}, "id": "Easy Installation", "label": "Easy Installation", "shape": "dot", "size": 11, "title": "Node: Easy Installation\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#e6194B", "font": {"color": "white"}, "id": "HUAWEI FreeBuds SE 2", "label": "HUAWEI FreeBuds SE 2", "shape": "dot", "size": 11, "title": "Node: HUAWEI FreeBuds SE 2\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#e6194B", "font": {"color": "white"}, "id": "Pzwoxukhov Compatible with OnePlus", "label": "Pzwoxukhov Compatible with OnePlus", "shape": "dot", "size": 11, "title": "Node: Pzwoxukhov Compatible with OnePlus\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#e6194B", "font": {"color": "white"}, "id": "Drop Protection", "label": "Drop Protection", "shape": "dot", "size": 11, "title": "Node: Drop Protection\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#e6194B", "font": {"color": "white"}, "id": "Anti-Scratch", "label": "Anti-Scratch", "shape": "dot", "size": 11, "title": "Node: Anti-Scratch\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#e6194B", "font": {"color": "white"}, "id": "BESHYAKA Camera Lens Protector", "label": "BESHYAKA Camera Lens Protector", "shape": "dot", "size": 11, "title": "Node: BESHYAKA Camera Lens Protector\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#e6194B", "font": {"color": "white"}, "id": "Dl3 Mobilak Li-to Screen", "label": "Dl3 Mobilak Li-to Screen", "shape": "dot", "size": 11, "title": "Node: Dl3 Mobilak Li-to Screen\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#e6194B", "font": {"color": "white"}, "id": "Compatible with OnePlus Nord", "label": "Compatible with OnePlus Nord", "shape": "dot", "size": 11, "title": "Node: Compatible with OnePlus Nord\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#e6194B", "font": {"color": "white"}, "id": "Streamlined Design", "label": "Streamlined Design", "shape": "dot", "size": 11, "title": "Node: Streamlined Design\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#e6194B", "font": {"color": "white"}, "id": "40-Hour Battery Life", "label": "40-Hour Battery Life", "shape": "dot", "size": 11, "title": "Node: 40-Hour Battery Life\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#e6194B", "font": {"color": "white"}, "id": "Compact and Comfortable to", "label": "Compact and Comfortable to", "shape": "dot", "size": 11, "title": "Node: Compact and Comfortable to\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#e6194B", "font": {"color": "white"}, "id": "TECHZONE Link Classic Dual", "label": "TECHZONE Link Classic Dual", "shape": "dot", "size": 11, "title": "Node: TECHZONE Link Classic Dual\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#e6194B", "font": {"color": "white"}, "id": "IP54 Dust \u0026 Splash", "label": "IP54 Dust \u0026 Splash", "shape": "dot", "size": 11, "title": "Node: IP54 Dust \u0026 Splash\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#e6194B", "font": {"color": "white"}, "id": "Dl3 Mobilak Compatible with", "label": "Dl3 Mobilak Compatible with", "shape": "dot", "size": 11, "title": "Node: Dl3 Mobilak Compatible with\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#e6194B", "font": {"color": "white"}, "id": "Ceramic White", "label": "Ceramic White", "shape": "dot", "size": 11, "title": "Node: Ceramic White\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#e6194B", "font": {"color": "white"}, "id": "Compatible with Samsung Galaxy", "label": "Compatible with Samsung Galaxy", "shape": "dot", "size": 11, "title": "Node: Compatible with Samsung Galaxy\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#e6194B", "font": {"color": "white"}, "id": "Generic Silicone Case Anti-Shockproof", "label": "Generic Silicone Case Anti-Shockproof", "shape": "dot", "size": 11, "title": "Node: Generic Silicone Case Anti-Shockproof\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#e6194B", "font": {"color": "white"}, "id": "Inner Lining", "label": "Inner Lining", "shape": "dot", "size": 11, "title": "Node: Inner Lining\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#e6194B", "font": {"color": "white"}, "id": "Front LED Visible (Green)", "label": "Front LED Visible (Green)", "shape": "dot", "size": 11, "title": "Node: Front LED Visible (Green)\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#e6194B", "font": {"color": "white"}, "id": "3 Hours of Music", "label": "3 Hours of Music", "shape": "dot", "size": 11, "title": "Node: 3 Hours of Music\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#e6194B", "font": {"color": "white"}, "id": "Full Coverage", "label": "Full Coverage", "shape": "dot", "size": 11, "title": "Node: Full Coverage\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#e6194B", "font": {"color": "white"}, "id": "Soft Silicone Shockproof Protective", "label": "Soft Silicone Shockproof Protective", "shape": "dot", "size": 11, "title": "Node: Soft Silicone Shockproof Protective\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}, {"color": "#e6194B", "font": {"color": "white"}, "id": "Modern", "label": "Modern", "shape": "dot", "size": 11, "title": "Node: Modern\nDegree Cent: 0.014\nBetweenness Cent: 0.000"}]);
+                  edges = new vis.DataSet([{"from": "XIAOMI Redmi Note 15", "to": "Sliding Camera Cover", "width": 1}, {"from": "XIAOMI Redmi Note 15", "to": "GRABIST Case Compatible with", "width": 1}, {"from": "XIAOMI Redmi Note 15", "to": "Black", "width": 1}, {"from": "XIAOMI Redmi Note 15", "to": "Samsung A56/ Samsung A36)", "width": 1}, {"from": "XIAOMI Redmi Note 15", "to": "Camera Lens Full Protection", "width": 1}, {"from": "XIAOMI Redmi Note 15", "to": "Redmi Note 15 Pro", "width": 1}, {"from": "XIAOMI Redmi Note 15", "to": "Top-Load with Fridge", "width": 1}, {"from": "XIAOMI Redmi Note 15", "to": "1.39 HD Touch Screen", "width": 1}, {"from": "XIAOMI Redmi Note 15", "to": "Type AF", "width": 1}, {"from": "XIAOMI Redmi Note 15", "to": "Shockproof", "width": 1}, {"from": "XIAOMI Redmi Note 15", "to": "Grabist Magnetic Case for", "width": 1}, {"from": "XIAOMI Redmi Note 15", "to": "Koldair Water Dispenser", "width": 1}, {"from": "XIAOMI Redmi Note 15", "to": "Anti-Smudge Glass", "width": 1}, {"from": "XIAOMI Redmi Note 15", "to": "Translucent Matte Black Shockproof", "width": 1}, {"from": "XIAOMI Redmi Note 15", "to": "Shockproof Soft TPU Cover", "width": 1}, {"from": "XIAOMI Redmi Note 15", "to": "Hot and Cold Taps", "width": 1}, {"from": "XIAOMI Redmi Note 15", "to": "Weofly Spirit 2 Smart", "width": 1}, {"from": "XIAOMI Redmi Note 15", "to": "Edge to Edge Coverage", "width": 1}, {"from": "XIAOMI Redmi Note 15", "to": "CamShield Shockproof Anti-Scratch Full", "width": 1}, {"from": "XIAOMI Redmi Note 15", "to": "UV Glass 3D Curved", "width": 1}, {"from": "XIAOMI Redmi Note 15", "to": "Built-in Ring Stand", "width": 1}, {"from": "XIAOMI Redmi Note 15", "to": "TPU Silicone Metal (Silver)", "width": 1}, {"from": "XIAOMI Redmi Note 15", "to": "fascination magnetic phone case", "width": 1}, {"from": "XIAOMI Redmi Note 15", "to": "FASCINATION phone case compitable", "width": 1}, {"from": "XIAOMI Redmi Note 15", "to": "Compatible Wireless Charging", "width": 1}, {"from": "Apple AirPods Max Wireless", "to": "Headphones wi", "width": 1}, {"from": "Apple AirPods Max Wireless", "to": "Transparency Mode", "width": 1}, {"from": "Apple AirPods Max Wireless", "to": "USB-C", "width": 1}, {"from": "Apple AirPods Max Wireless", "to": "New Generation P9 PRO", "width": 1}, {"from": "Apple AirPods Max Wireless", "to": "Sony WH 1000XM5 Noise", "width": 1}, {"from": "Apple AirPods Max Wireless", "to": "Wireless Bluetooth Headphones Over", "width": 1}, {"from": "Apple AirPods Max Wireless", "to": "Headphone P9 Pro Max", "width": 1}, {"from": "Apple AirPods Max Wireless", "to": "Personalized 3D Audio", "width": 1}, {"from": "Apple AirPods Max Wireless", "to": "Apple AirPods Max Wireless", "width": 1}, {"from": "Apple AirPods Max Wireless", "to": "Active Noise Cancelling at", "width": 1}, {"from": "Motorola Moto Edge 60", "to": "Car Mount", "width": 1}, {"from": "Motorola Moto Edge 60", "to": "Compatible with MagSafe", "width": 1}, {"from": "Motorola Moto Edge 60", "to": "Moto Edge 60 Fusion", "width": 1}, {"from": "Motorola Moto Edge 60", "to": "Lockiva HDD magnetic case", "width": 1}, {"from": "Motorola Moto Edge 60", "to": "moto edge 60 pro", "width": 1}, {"from": "Motorola Moto Edge 60", "to": "fascination magnetic phone case", "width": 1}, {"from": "Motorola Moto Edge 60", "to": "Compatible with iPhone 17", "width": 1}, {"from": "Motorola Moto Edge 60", "to": "mote edge 60 fusion", "width": 1}, {"from": "Motorola Moto Edge 60", "to": "Adjustable Neck Lanyard 108-208cm", "width": 1}, {"from": "Motorola Moto Edge 60", "to": "UltraGlass HD Clear Screen", "width": 1}, {"from": "Motorola Moto Edge 60", "to": "Slim Adjustable Kickstand Phone", "width": 1}, {"from": "Motorola Moto Edge 60", "to": "17 Strong Magnets", "width": 1}, {"from": "Motorola Moto Edge 60", "to": "Magnetic Phone Holder for", "width": 1}, {"from": "Motorola Moto Edge 60", "to": "Support Wireless Charging Soft", "width": 1}, {"from": "Motorola Moto Edge 60", "to": "Magnetic Crossbody Strap for", "width": 1}, {"from": "Huawei Nova 13 Pro", "to": "Easy Installation", "width": 1}, {"from": "Huawei Nova 13 Pro", "to": "HUAWEI FreeBuds SE 2", "width": 1}, {"from": "Huawei Nova 13 Pro", "to": "Pzwoxukhov Compatible with OnePlus", "width": 1}, {"from": "Huawei Nova 13 Pro", "to": "Drop Protection", "width": 1}, {"from": "Huawei Nova 13 Pro", "to": "Anti-Scratch", "width": 1}, {"from": "Huawei Nova 13 Pro", "to": "BESHYAKA Camera Lens Protector", "width": 1}, {"from": "Huawei Nova 13 Pro", "to": "Dl3 Mobilak Li-to Screen", "width": 1}, {"from": "Huawei Nova 13 Pro", "to": "Compatible with OnePlus Nord", "width": 1}, {"from": "Huawei Nova 13 Pro", "to": "Streamlined Design", "width": 1}, {"from": "Huawei Nova 13 Pro", "to": "40-Hour Battery Life", "width": 1}, {"from": "Huawei Nova 13 Pro", "to": "Compact and Comfortable to", "width": 1}, {"from": "Huawei Nova 13 Pro", "to": "TECHZONE Link Classic Dual", "width": 1}, {"from": "Huawei Nova 13 Pro", "to": "IP54 Dust \u0026 Splash", "width": 1}, {"from": "Huawei Nova 13 Pro", "to": "Dl3 Mobilak Compatible with", "width": 1}, {"from": "Huawei Nova 13 Pro", "to": "Ceramic White", "width": 1}, {"from": "Huawei Nova 13 Pro", "to": "Compatible with Samsung Galaxy", "width": 1}, {"from": "Huawei Nova 13 Pro", "to": "FASCINATION phone case compitable", "width": 1}, {"from": "Huawei Nova 13 Pro", "to": "Generic Silicone Case Anti-Shockproof", "width": 1}, {"from": "Huawei Nova 13 Pro", "to": "Inner Lining", "width": 1}, {"from": "Huawei Nova 13 Pro", "to": "Front LED Visible (Green)", "width": 1}, {"from": "Huawei Nova 13 Pro", "to": "3 Hours of Music", "width": 1}, {"from": "Huawei Nova 13 Pro", "to": "Full Coverage", "width": 1}, {"from": "Huawei Nova 13 Pro", "to": "Soft Silicone Shockproof Protective", "width": 1}, {"from": "Huawei Nova 13 Pro", "to": "Modern", "width": 1}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "barnesHut": {
+            "avoidOverlap": 0,
+            "centralGravity": 0.3,
+            "damping": 0.09,
+            "gravitationalConstant": -8000,
+            "springConstant": 0.01,
+            "springLength": 200
+        },
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
